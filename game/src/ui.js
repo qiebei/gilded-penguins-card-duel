@@ -459,11 +459,16 @@ function renderEnd() {
   const win = s.phase === 'win';
   if (win) sfx.win(); else sfx.lose();
   if (win) confetti();
+  const board = s.players.player.board || [];
+  const lineup = win && board.length
+    ? `<div class="end-lineup">${board.map((u) => renderMinion(s, 'player', u)).join('')}</div>`
+    : '';
   G.root.innerHTML = `
     <div class="end-screen ${win ? 'win' : 'lose'}">
-      <div class="end-crest">${crestSVG(150)}</div>
+      <div class="end-crest">${crestSVG(130)}</div>
       <h1 class="end-title">${win ? 'Victory at the Ice Court' : 'The Court Falls'}</h1>
       <p class="end-sub">${win ? `${esc(s.players.ai.hero.name)} bows before your crest.` : `${esc(s.players.ai.hero.name)} claims the frozen throne.`}</p>
+      ${lineup}
       <div class="end-stats">
         <div class="stat"><span class="sv">${s.stats.turns}</span><span class="sl">Turns</span></div>
         <div class="stat"><span class="sv">${s.stats.damageDealt}</span><span class="sl">Damage Dealt</span></div>
@@ -478,7 +483,7 @@ function renderEnd() {
 }
 
 function confetti() {
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 150; i++) {
     const f = document.createElement('div');
     f.className = 'flake';
     f.style.left = Math.random() * 100 + '%';
@@ -486,8 +491,9 @@ function confetti() {
     f.style.setProperty('--delay', (Math.random() * 1.2) + 's');
     f.style.setProperty('--x', (Math.random() * 120 - 60) + 'px');
     f.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
-    f.style.width = f.style.height = (4 + Math.random() * 7) + 'px';
-    f.style.background = Math.random() < 0.5 ? '#E8B84B' : '#F5F0E6';
+    f.style.width = f.style.height = (5 + Math.random() * 9) + 'px';
+    f.style.background = Math.random() < 0.68 ? '#E8B84B' : '#F5F0E6';
+    f.style.boxShadow = '0 0 6px rgba(232,184,75,0.5)';
     G.fx.appendChild(f);
     setTimeout(() => f.remove(), 4200);
   }
